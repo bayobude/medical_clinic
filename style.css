@@ -1,0 +1,343 @@
+/* a:link { color: blue; }
+a:visited { color: purple; }
+a:hover { color: orange; }
+a:active { color: red; } */
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --accent: #0a66c2;
+  --menu-border: #020101; /* day */
+}
+
+body.night {
+  --bg: #111111;
+  --text: #ffffff;
+  --menu-border: #ffffff; /* night */
+}
+
+
+
+
+/* General reset */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* Header */
+#site-header {
+  /* background-color: #005b96; */
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+
+    /* background: var(--bg); */
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  border-bottom: var(--menu-border) 2px solid;
+}
+
+#site-header h1 {
+  margin: 0;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+#site-header p {
+  margin: 0;
+  position: absolute;
+  top: 55px;
+  left: 20px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.menu a {
+  /* color: white; */
+  text-decoration: none;
+  padding: 5px 10px;
+  /* border-bottom: #111111 2px solid; */
+  border-bottom: var(--menu-border) 2px solid;
+  
+    background: var(--bg);
+  color: var(--text);
+}
+
+.menu a:hover,
+.menu a.active {
+  /* background-color: #03396c; */
+  border: #111111 2px solid;
+  /* border-radius: 5px; */
+}
+
+/* Yahoo-style layout: main left, sidebar right */
+.yahoo-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  /* background-color: white; */
+}
+
+/* Main column */
+main-column h2 {
+  color: #005b96;
+}
+
+.rates-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.rates-table th,
+.rates-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.rates-table th {
+  background-color: #e0f0ff;
+}
+
+/* Sidebar styling */
+.sidebar .info-card {
+  /* background-color: #f0f8ff; */
+  border: 1px solid #d1e7ff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+.gallery-grid img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+/* Footer */
+#site-footer {
+  text-align: center;
+  padding: 15px;
+    background: var(--bg);
+  color: var(--text);
+  margin-top: 20px;
+    border-top: var(--menu-border) 2px solid;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .yahoo-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Example of CSS inheritance */
+footer p {
+  color: inherit;
+}
+
+/* slideshow slides (images with class="slide") */
+.slideshow {
+  position: relative; /* container for absolutely positioned slides */
+  overflow: hidden;
+  height: 60vh;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* each slide sits on top of each other and is hidden by default */
+.slideshow .slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; /* keeps aspect ratio while filling the container */
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 600ms ease, transform 600ms ease;
+  pointer-events: none; /* inactive slides should not intercept clicks */
+  z-index: 1;
+}
+
+/* the currently visible slide */
+.slideshow .slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+/* --- Form Styles --- */
+
+/* Styles for the form container */
+.appointment-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Common styles for text inputs, select, and textarea */
+.appointment-form input[type="text"],
+.appointment-form input[type="email"],
+.appointment-form input[type="tel"],
+.appointment-form input[type="date"],
+.appointment-form select,
+.appointment-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box; /* Ensures padding doesn't affect the width */
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Make labels bold and add spacing */
+.appointment-form label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* Styling for radio button and checkbox groups */
+.radio-group,
+.checkbox-group {
+  border: 1px solid #f0f0f0;
+  border-radius: 5px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #fafafa;
+}
+
+/* Style individual radio/checkbox labels to be normal weight */
+.radio-group label,
+.checkbox-group label {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between the box/radio and the text */
+  cursor: pointer;
+}
+
+/* Container for the form buttons */
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 15px;
+}
+.content {
+  margin: 0 auto;
+  max-width: 900px;
+}
+/* Common button styling */
+.submit-btn,
+.back-btn {
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Specific style for the submit button */
+.submit-btn {
+  background-color: #007bff; /* A standard blue */
+  color: white;
+  border: none;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Specific style for the 'Back' link, making it look like a button */
+.back-btn {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.back-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* sensible fallback on small screens */
+@media (max-width: 760px) {
+  .slideshow {
+    width: 100%;
+  }
+
+  .slideshow .slide {
+    object-fit: contain;
+  }
+
+  .menu {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 70px;
+}
+
+  #site-header h1 {
+    margin: 0;
+    position: absolute;
+    top: 30px;
+    font-size: 26px;
+    left: 20px
+  }
+
+  #site-header p {
+  margin: 0;
+  position: absolute;
+  top: 55px;
+  left: 20px;
+  font-size: 14px;
+}
+}
+
+
+
+/* Styles for displaying stored form data */
+#userDataList {
+  /* list-style-type: none; */
+  padding-left: 40px;
+  /* background-color: aquamarine; */
+  width: 80%;
+}
+
+#userDataList  li {
+  margin-bottom: 8px;
+  /* border-bottom: #333 1px solid; */
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+}
